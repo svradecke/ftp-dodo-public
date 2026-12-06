@@ -47,6 +47,45 @@ final class SyncPlannerTests: XCTestCase {
                        ["upload:changed.txt", "upload:new.txt", "deleteRemote:orphan.txt"])
     }
 
+    /// R2: Leere Quelle (falscher Ordner, Laufwerk fehlt) – Löschen wird gar nicht angeboten.
+    func testEmptySourceNeverOffersDeletion() {
+        let remote = [file("a.txt"), file("b.txt"), SyncEntry(relativePath: "dir", isDirectory: true), file("dir/c.txt")]
+        let up = SyncOptions(mode: .upload, deleteOrphans: true)
+        XCTAssertTrue(SyncPlanner.plan(local: [], remote: remote, options: up).isEmpty)
+        XCTAssertTrue(SyncPlanner.deletionBlockedBecauseSourceIsEmpty(local: [], remote: remote, options: up))
+        // Nur ausgeschlossene Dateien zählen als leer.
+        XCTAssertTrue(SyncPlanner.plan(local: [file(".DS_Store")], remote: remote, options: up).isEmpty)
+        let down = SyncOptions(mode: .download, deleteOrphans: true)
+        XCTAssertTrue(SyncPlanner.plan(local: remote, remote: [], options: down).isEmpty)
+        XCTAssertTrue(SyncPlanner.deletionBlockedBecauseSourceIsEmpty(local: remote, remote: [], options: down))
+        // Beide leer, ohne Löschoption und Zwei-Wege: kein Hinweis.
+        XCTAssertFalse(SyncPlanner.deletionBlockedBecauseSourceIsEmpty(local: [], remote: [], options: up))
+        XCTAssertFalse(SyncPlanner.deletionBlockedBecauseSourceIsEmpty(local: [], remote: remote, options: SyncOptions(mode: .upload)))
+        // Eine Datei in der Quelle genügt: dann wird normal gespiegelt.
+        XCTAssertEqual(ops(SyncPlanner.plan(local: [file("a.txt")], remote: remote, options: up)),
+                       ["deleteRemote:b.txt", "deleteRemote:dir"])
+    }
+
+    func testDeletionSummaryCountsFolderContentsAndShare() {
+        let remote = [file("keep.txt"), file("x.txt"), SyncEntry(relativePath: "dir", isDirectory: true), file("dir/1"), file("dir/2")]
+        let local = [file("keep.txt")]
+        let options = SyncOptions(mode: .upload, deleteOrphans: true)
+        let actions = SyncPlanner.plan(local: local, remote: remote, options: options)
+        let summary = SyncPlanner.deletionSummary(of: actions, destination: remote)!
+        XCTAssertEqual(summary.items, 4, "x.txt, dir, dir/1, dir/2")
+        XCTAssertEqual(summary.destinationItems, 5)
+        XCTAssertTrue(summary.isLarge)
+        XCTAssertTrue(summary.onServer)
+        XCTAssertEqual(summary.names, ["dir/", "x.txt"])
+        // Abgewählte Löschungen zählen nicht.
+        var off = actions; for i in off.indices { off[i].isEnabled = false }
+        XCTAssertNil(SyncPlanner.deletionSummary(of: off, destination: remote))
+        // Ein kleiner Anteil ist nicht „groß“.
+        let more = remote + [file("y.txt")]
+        let small = SyncPlanner.deletionSummary(of: SyncPlanner.plan(local: remote.filter { $0.relativePath != "x.txt" }, remote: more, options: options), destination: more)!
+        XCTAssertEqual(small.items, 2); XCTAssertFalse(small.isLarge)
+    }
+
     func testMirrorDownloadIsSymmetric() {
         let local = [file("orphan.txt"), file("changed.txt", 10, 0)]
         let remote = [file("changed.txt", 20, 100), file("new.txt")]
@@ -75,7 +114,8 @@ final class SyncPlannerTests: XCTestCase {
     func testDirectoriesAndOrphanFolders() {
         let dir = SyncEntry(relativePath: "old", isDirectory: true)
         let remote = [dir, file("old/a.txt"), file("old/sub/b.txt"), SyncEntry(relativePath: "old/sub", isDirectory: true)]
-        let actions = SyncPlanner.plan(local: [], remote: remote, options: SyncOptions(mode: .upload, deleteOrphans: true))
+        let actions = SyncPlanner.plan(local: [file("keep.txt")], remote: remote + [file("keep.txt")],
+                                       options: SyncOptions(mode: .upload, deleteOrphans: true))
         XCTAssertEqual(ops(actions), ["deleteRemote:old"], "Ein Löschschritt für den ganzen Ordner")
 
         let local = [SyncEntry(relativePath: "empty", isDirectory: true), SyncEntry(relativePath: "full", isDirectory: true), file("full/x")]

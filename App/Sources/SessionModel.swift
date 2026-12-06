@@ -556,8 +556,12 @@ final class SessionModel: ObservableObject {
         guard let bookmark, !item.isDirectory else { return }
         perform {
             let url = try self.cacheURL(for: item, purpose: "edit")
-            try await self.remote().download(remotePath: item.path, to: url, resumeFrom: 0, progress: { _ in })
-            self.app.watchEdit(localURL: url, remotePath: item.path, bookmarkID: bookmark.id)
+            let fs = try await self.remote()
+            // Stand vor dem Herunterladen merken: Ändert jemand die Datei dazwischen, fällt es beim Speichern auf
+            // (lieber eine Rückfrage zu viel als eine verlorene fremde Änderung).
+            let baseline = (try? await RemoteEditGuard.currentSnapshot(fs, path: item.path)) ?? RemoteEditGuard.snapshot(of: item)
+            try await fs.download(remotePath: item.path, to: url, resumeFrom: 0, progress: { _ in })
+            self.app.watchEdit(localURL: url, remotePath: item.path, bookmarkID: bookmark.id, baseline: baseline)
             self.app.log.log(L("Zum Bearbeiten geöffnet: \(item.path). Beim Speichern wird automatisch hochgeladen.",
                                "Opened for editing: \(item.path). Saving uploads automatically."))
             let vsCode = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.microsoft.VSCode")

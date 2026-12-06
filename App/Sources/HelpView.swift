@@ -67,8 +67,8 @@ enum HelpContent {
                 L("• **Berechtigungen** (⌘I) ändert die Zugriffsrechte einer Datei auf dem Server.",
                   "• **Permissions** (⌘I) changes a server file’s access rights."),
                 L("• **Vorschau:** Leertaste oder ⌘Y.", "• **Quick Look:** space bar or ⌘Y."),
-                L("• **Im Editor bearbeiten** (⇧⌘O) lädt eine Server-Datei herunter und öffnet sie. Nach jedem Sichern lädt ftp-dodo sie wieder hoch. Den Editor wählst du in den Einstellungen.",
-                  "• **Edit in Editor** (⇧⌘O) downloads a server file and opens it. After each save ftp-dodo uploads it again. Choose the editor in Settings."),
+                L("• **Im Editor bearbeiten** (⇧⌘O) lädt eine Server-Datei herunter und öffnet sie. Nach jedem Sichern lädt ftp-dodo sie wieder hoch – außer jemand anderes hat die Datei auf dem Server inzwischen geändert: Dann fragt ftp-dodo, ob du sie trotzdem überschreiben willst. Den Editor wählst du in den Einstellungen.",
+                  "• **Edit in Editor** (⇧⌘O) downloads a server file and opens it. After each save ftp-dodo uploads it again – unless someone else changed the file on the server meanwhile: then ftp-dodo asks whether to overwrite it anyway. Choose the editor in Settings."),
                 L("• **Filtern** (⌘F) grenzt die aktuelle Liste ein, auch mit Platzhaltern wie `*.jpg`. **In Unterordnern suchen:** ⌥⌘F.",
                   "• **Filter** (⌘F) narrows the current list, also with wildcards such as `*.jpg`. **Search subfolders:** ⌥⌘F."),
                 L("• **ZIP-Inhalt ansehen** zeigt, was in einem Archiv steckt, ohne es zu entpacken.",
@@ -121,8 +121,8 @@ enum HelpContent {
                   "• **Direction:** local → server, server → local, or both ways."),
                 L("• **Vorschau:** Erst „Vergleichen“ zeigt, was übertragen und was gelöscht würde. Einzelne Einträge lassen sich abwählen. Übertragen wird erst nach „Synchronisieren“.",
                   "• **Preview:** “Compare” first shows what would be transferred and deleted. You can deselect individual entries. Nothing is transferred until you choose “Synchronize”."),
-                L("• **Verwaiste Dateien am Ziel löschen** ist ausgeschaltet, bis du es einschaltest; vor dem Löschen fragt ftp-dodo nach.",
-                  "• **Delete orphaned files at destination** is off until you turn it on; ftp-dodo asks before deleting."),
+                L("• **Verwaiste Dateien am Ziel löschen** ist ausgeschaltet, bis du es einschaltest; vor dem Löschen zeigt ftp-dodo Anzahl und Liste und fragt nach; löscht es mehr als die Hälfte des Ziels, warnt es eigens. Ist die Quelle leer (falscher Ordner, Laufwerk nicht verbunden), wird gar nichts gelöscht.",
+                  "• **Delete orphaned files at destination** is off until you turn it on; before deleting, ftp-dodo shows the count and a list and asks; if more than half of the destination would go, it warns separately. If the source is empty (wrong folder, drive not connected), nothing is deleted at all."),
                 L("• **Konflikte** (beide Seiten geändert) entscheidest du in der Vorschau.",
                   "• You decide **conflicts** (both sides changed) in the preview."),
                 L("• **Diesen Abgleich überwachen** vergleicht bei bestehender Verbindung regelmäßig und meldet Unterschiede im Fenster. Übertragen wird auch dann erst nach deiner Bestätigung.",
@@ -216,8 +216,8 @@ enum HelpContent {
                   "• **Checking for updates fails:** check your internet connection and try again later. The current version is also available on the website."),
             ] : []) + [
                 L("• **Mehr Einzelheiten** stehen im Protokoll unten im Fenster (⌘J).", "• **More detail** is in the log at the bottom of the window (⌘J)."),
-                L("**Kostenlos:** ftp-dodo ist kostenlos. Es gelten die Nutzungsbedingungen auf [fu-sion.info/ftp-dodo](https://fu-sion.info/ftp-dodo/). ftp-dodo ist Open Source unter der MIT-Lizenz; Nutzung, Änderung und Weitergabe sind nach dieser Lizenz erlaubt. Die Lizenzen der enthaltenen freien Software stehen im Menü „Hilfe“ unter „Lizenzen“.",
-                  "**Free of charge:** ftp-dodo is free of charge. The terms of use at [fu-sion.info/ftp-dodo/en](https://fu-sion.info/ftp-dodo/en/) apply. ftp-dodo is open source under the MIT license; use, modification and redistribution are permitted under that license. The licenses of the included free software are in the “Help” menu under “Licenses”."),
+                L("**Kostenlos:** ftp-dodo ist kostenlos. Es gelten die Nutzungsbedingungen auf [fu-sion.info/ftp-dodo](https://fu-sion.info/ftp-dodo/). ftp-dodo ist Open Source unter der MIT-Lizenz; Nutzung, Änderung und Weitergabe sind nach dieser Lizenz erlaubt. Sicherheitsupdates gibt es für die jeweils neueste Version, solange die App angeboten wird – bei kostenlosen Apps mindestens 12 Monate nach der letzten Veröffentlichung. Kritische Sicherheitslücken beheben wir möglichst innerhalb von 7 Tagen. Den Quelltext findest du auf [GitHub](https://github.com/svradecke/ftp-dodo-public). Die Lizenzen der enthaltenen freien Software stehen im Menü „Hilfe“ unter „Lizenzen“.",
+                  "**Free of charge:** ftp-dodo is free of charge. The terms of use at [fu-sion.info/ftp-dodo/en](https://fu-sion.info/ftp-dodo/en/) apply. ftp-dodo is open source under the MIT license; use, modification and redistribution are permitted under that license. Security updates are provided for the latest version for as long as the app is offered – for free apps at least 12 months after the last release. We aim to fix critical security issues within 7 days. The source code is on [GitHub](https://github.com/svradecke/ftp-dodo-public). The licenses of the included free software are in the “Help” menu under “Licenses”."),
                 L("**Hilfe und Kontakt:** [fu-sion.info/ftp-dodo](https://fu-sion.info/ftp-dodo/) · [info@fu-sion.info](mailto:info@fu-sion.info). Hilfreich ist das exportierte Protokoll; es enthält keine Passwörter.",
                   "**Help and contact:** [fu-sion.info/ftp-dodo](https://fu-sion.info/ftp-dodo/en/) · [info@fu-sion.info](mailto:info@fu-sion.info). The exported log is helpful; it contains no passwords."),
             ]),
@@ -391,6 +391,9 @@ enum AboutPanel {
     /// Seite mit Download, Hilfe, Datenschutz und Nutzungsbedingungen.
     static var website: URL { URL(string: L("https://fu-sion.info/ftp-dodo/", "https://fu-sion.info/ftp-dodo/en/"))! }
 
+    /// Öffentliches Repository mit dem Quelltext.
+    static let sourceCode = URL(string: "https://github.com/svradecke/ftp-dodo-public")!
+
     static func show() {
         let style = NSMutableParagraphStyle()
         style.alignment = .center
@@ -409,6 +412,10 @@ enum AboutPanel {
         credits.append(NSAttributedString(
             string: L("\nftp-dodo ist Open Source unter der MIT-Lizenz; Nutzung, Änderung und Weitergabe sind nach dieser Lizenz erlaubt.\nLizenzen enthaltener Software: Menü „Hilfe“ ▸ „Lizenzen“.",
                       "\nftp-dodo is open source under the MIT license; use, modification and redistribution are permitted under that license.\nLicenses of included software: menu “Help” ▸ “Licenses”."), attributes: base))
+        credits.append(NSAttributedString(string: L("\nQuelltext auf GitHub: ", "\nSource code on GitHub: "), attributes: base))
+        var sourceLink = base
+        sourceLink[.link] = sourceCode
+        credits.append(NSAttributedString(string: "github.com/svradecke/ftp-dodo-public", attributes: sourceLink))
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
         NSApp.activate(ignoringOtherApps: true)
     }

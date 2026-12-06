@@ -327,14 +327,18 @@ final class AppState: ObservableObject {
         let remotePath: String
         let bookmarkID: UUID
         var lastModified: Date
+        /// Stand der Datei auf dem Server beim Öffnen bzw. nach dem letzten eigenen Hochladen.
+        var baseline: RemoteEditGuard.Snapshot?
+        /// Läuft gerade eine Prüfung oder Rückfrage zu dieser Bearbeitung?
+        var checking = false
     }
 
     /// Beobachtet eine heruntergeladene Datei und lädt sie nach jedem Speichern wieder hoch.
     /// Abfrage per Zeitstempel statt Dateideskriptor, weil Editoren wie VS Code atomar speichern (neue Datei, dann umbenennen).
-    func watchEdit(localURL: URL, remotePath: String, bookmarkID: UUID) {
+    func watchEdit(localURL: URL, remotePath: String, bookmarkID: UUID, baseline: RemoteEditGuard.Snapshot?) {
         let modified = (try? localURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? Date()
         edits.removeAll { $0.localURL == localURL }
-        edits.append(RemoteEdit(localURL: localURL, remotePath: remotePath, bookmarkID: bookmarkID, lastModified: modified))
+        edits.append(RemoteEdit(localURL: localURL, remotePath: remotePath, bookmarkID: bookmarkID, lastModified: modified, baseline: baseline))
         guard editTimer == nil else { return }
         editTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.checkEdits() }
@@ -344,14 +348,86 @@ final class AppState: ObservableObject {
     private func checkEdits() {
         for index in edits.indices {
             let edit = edits[index]
-            guard let modified = try? edit.localURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
+            guard !edit.checking,
+                  let modified = try? edit.localURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
                   modified > edit.lastModified else { continue }
             edits[index].lastModified = modified
-            log.log(L("Änderung erkannt – lade \(edit.remotePath) hoch.", "Change detected – uploading \(edit.remotePath)."))
-            let record = TransferRecord(bookmarkID: edit.bookmarkID, direction: .upload, localPath: edit.localURL.path,
-                                        remotePath: edit.remotePath, priority: .high)
-            Task { await engine.enqueue([record]) }
+            edits[index].checking = true
+            Task { await self.writeBack(edit.localURL) }
         }
+    }
+
+    private func editIndex(_ url: URL) -> Int? { edits.firstIndex { $0.localURL == url } }
+
+    /// Lädt eine gespeicherte Bearbeitung hoch – aber nur, wenn die Datei auf dem Server seit dem Öffnen
+    /// unverändert ist. Sonst Rückfrage; Abbrechen lässt den Server unangetastet (die Datei auf dem Mac bleibt).
+    private func writeBack(_ localURL: URL) async {
+        guard let index = editIndex(localURL) else { return }
+        let edit = edits[index]
+        defer { if let i = editIndex(localURL) { edits[i].checking = false } }
+
+        if let baseline = edit.baseline {
+            let verdict: RemoteEditGuard.Verdict
+            do { verdict = await RemoteEditGuard.check(try await connection(for: edit.bookmarkID), path: edit.remotePath, baseline: baseline) }
+            catch { verdict = .unverifiable(error.userMessage) }
+            switch verdict {
+            case .unchanged: break
+            case .gone:
+                log.log(L("\(edit.remotePath) gibt es auf dem Server nicht mehr – wird neu angelegt.",
+                          "\(edit.remotePath) no longer exists on the server – it will be created again."), level: .warning)
+            case .changed, .unverifiable:
+                guard confirmOverwriteOfEdit(edit, verdict: verdict) else {
+                    log.log(L("Nicht hochgeladen: \(edit.remotePath) wurde auf dem Server geändert. Deine Fassung liegt unter \(edit.localURL.path). Speichern im Editor fragt erneut.",
+                              "Not uploaded: \(edit.remotePath) was changed on the server. Your version is at \(edit.localURL.path). Saving in the editor asks again."),
+                            level: .warning)
+                    return
+                }
+            }
+        }
+        log.log(L("Änderung erkannt – lade \(edit.remotePath) hoch.", "Change detected – uploading \(edit.remotePath)."))
+        let record = TransferRecord(bookmarkID: edit.bookmarkID, direction: .upload, localPath: edit.localURL.path,
+                                    remotePath: edit.remotePath, priority: .high)
+        await engine.enqueue([record])
+        await rebaseline(localURL, after: record.id)
+    }
+
+    /// Nach dem eigenen Hochladen den neuen Stand des Servers merken, sonst sähe der nächste Speichervorgang
+    /// wie eine fremde Änderung aus.
+    private func rebaseline(_ localURL: URL, after id: UUID) async {
+        for _ in 0..<1200 {
+            if let state = await engine.snapshot().first(where: { $0.id == id })?.record.state {
+                if state == .completed {
+                    guard let edit = editIndex(localURL).map({ edits[$0] }),
+                          let fs = try? await connection(for: edit.bookmarkID),
+                          let now = try? await RemoteEditGuard.currentSnapshot(fs, path: edit.remotePath),
+                          let i = editIndex(localURL) else { return }
+                    edits[i].baseline = now
+                    return
+                }
+                if state == .failed || state == .cancelled { return }
+            } else { return }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
+
+    private func confirmOverwriteOfEdit(_ edit: RemoteEdit, verdict: RemoteEditGuard.Verdict) -> Bool {
+        let alert = NSAlert()
+        alert.alertStyle = .critical
+        let name = (edit.remotePath as NSString).lastPathComponent
+        switch verdict {
+        case .unverifiable(let reason):
+            alert.messageText = L("„\(name)“ konnte auf dem Server nicht geprüft werden", "“\(name)” could not be checked on the server")
+            alert.informativeText = L("Ob die Datei dort inzwischen geändert wurde, ließ sich nicht feststellen (\(reason)). Wenn du sie jetzt hochlädst, könnten Änderungen anderer verloren gehen.",
+                                      "It could not be determined whether the file was changed there meanwhile (\(reason)). Uploading now could discard someone else's changes.")
+        default:
+            alert.messageText = L("„\(name)“ wurde auf dem Server geändert", "“\(name)” was changed on the server")
+            alert.informativeText = L("Seit du die Datei geöffnet hast, hat jemand anderes sie auf dem Server geändert. Wenn du jetzt hochlädst, wird diese Fassung überschrieben und ist weg.\n\nMit „Nicht hochladen“ bleibt der Server unangetastet; deine Fassung bleibt auf deinem Mac in\n\(edit.localURL.path)",
+                                      "Someone else changed the file on the server since you opened it. Uploading now overwrites that version for good.\n\n“Don't upload” leaves the server untouched; your version stays on your Mac at\n\(edit.localURL.path)")
+        }
+        alert.addButton(withTitle: L("Nicht hochladen", "Don't upload"))
+        let overwrite = alert.addButton(withTitle: L("Trotzdem überschreiben", "Overwrite anyway"))
+        overwrite.hasDestructiveAction = true
+        return alert.runModal() == .alertSecondButtonReturn
     }
 
     // MARK: Protokoll

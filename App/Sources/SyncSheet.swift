@@ -13,6 +13,8 @@ struct SyncSheet: View {
     @State private var includeHidden = true
     @State private var excludes = ".DS_Store, *.dodopart"
     @State private var actions: [SyncAction]?
+    @State private var destination: [SyncEntry] = []
+    @State private var deletionBlocked = false
     @State private var busy = false
     @State private var error: String?
     @State private var watch = false
@@ -71,6 +73,15 @@ struct SyncSheet: View {
 
             Divider()
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
+            if deletionBlocked {
+                Label(mode == .upload
+                      ? L("Der lokale Ordner ist leer, der Server-Ordner nicht. Deshalb wird nichts am Ziel gelöscht. Prüfe, ob der richtige Ordner gewählt und das Laufwerk verbunden ist.",
+                          "The local folder is empty but the server folder is not. Nothing at the destination will be deleted. Check that the right folder is chosen and the drive is connected.")
+                      : L("Der Server-Ordner ist leer, der lokale Ordner nicht. Deshalb wird nichts am Ziel gelöscht. Prüfe, ob der richtige Ordner gewählt ist.",
+                          "The server folder is empty but the local folder is not. Nothing at the destination will be deleted. Check that the right folder is chosen."),
+                      systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange).font(.callout)
+            }
             if let error { Text(error).foregroundStyle(.red).font(.callout) }
             HStack {
                 if let actions {
@@ -151,19 +162,45 @@ struct SyncSheet: View {
         error = nil
         let (local, remote, options) = (session.localURL, session.remotePath, self.options)
         Task {
-            do { actions = try await SyncRunner.preview(fs: fs, localRoot: local, remoteRoot: remote, options: options) }
+            do {
+                let preview = try await SyncRunner.previewDetailed(fs: fs, localRoot: local, remoteRoot: remote, options: options)
+                actions = preview.actions
+                destination = preview.destination
+                deletionBlocked = preview.deletionBlockedByEmptySource
+            }
             catch { self.error = error.userMessage }
             busy = false
         }
     }
 
+    /// Rückfrage vor dem Löschen am Ziel: Anzahl, Liste der Namen und – bei mehr als der Hälfte des Ziels – eine
+    /// eigene Warnung. Vorgabe (↩) ist „Abbrechen“, damit ein Zeilenumbruch nichts löscht.
+    private func confirmDeletion(_ deletion: SyncPlanner.DeletionSummary) -> Bool {
+        let shown = deletion.names.prefix(12).map { "• " + $0 }.joined(separator: "\n")
+        let more = deletion.names.count > 12
+            ? L("\n… und \(deletion.names.count - 12) weitere", "\n… and \(deletion.names.count - 12) more") : ""
+        let percent = Int((deletion.share * 100).rounded())
+        let large = deletion.isLarge
+            ? L("ACHTUNG: Das sind \(percent) % des Ziels (\(deletion.items) von \(deletion.destinationItems) Einträgen). Prüfe, ob Quelle und Ziel stimmen.\n\n",
+                "WARNING: That is \(percent)% of the destination (\(deletion.items) of \(deletion.destinationItems) items). Check that source and destination are right.\n\n")
+            : ""
+        let where_ = deletion.onServer
+            ? L("Auf dem Server wird endgültig gelöscht, das lässt sich nicht rückgängig machen.", "Deletions on the server are permanent and cannot be undone.")
+            : L("Lokale Dateien wandern in den Papierkorb.", "Local files go to the Trash.")
+        let alert = NSAlert()
+        alert.alertStyle = deletion.isLarge ? .critical : .warning
+        alert.messageText = L("\(deletion.items) Eintrag/Einträge am Ziel löschen?", "Delete \(deletion.items) item(s) at the destination?")
+        alert.informativeText = large + where_ + "\n\n" + shown + more
+        alert.addButton(withTitle: L("Abbrechen", "Cancel"))
+        let button = alert.addButton(withTitle: L("Synchronisieren und löschen", "Synchronize and delete"))
+        button.hasDestructiveAction = true
+        return alert.runModal() == .alertSecondButtonReturn
+    }
+
     private func execute() {
         guard let fs = session.fs, let bookmark = session.bookmark, let actions else { return }
-        let deletions = actions.filter { $0.isEnabled && ($0.operation == .deleteRemote || $0.operation == .deleteLocal) }.count
-        if deletions > 0, !Prompt.confirm(title: L("\(deletions) Objekt(e) löschen?", "Delete \(deletions) item(s)?"),
-                                          message: L("Lokale Dateien wandern in den Papierkorb. Auf dem Server wird endgültig gelöscht.",
-                                                     "Local files go to the Trash. Deletions on the server are permanent."),
-                                          confirm: L("Synchronisieren und löschen", "Synchronize and delete"), destructive: true) { return }
+        if let deletion = SyncPlanner.deletionSummary(of: actions, destination: destination),
+           !confirmDeletion(deletion) { return }
         busy = true
         let (local, remote) = (session.localURL, session.remotePath)
         Task {

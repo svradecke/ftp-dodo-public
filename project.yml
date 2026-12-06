@@ -43,7 +43,7 @@ targets:
         # Deutsch und Englisch – damit auch die Systemmenüs (Ablage, Bearbeiten …) der Sprache des Nutzers folgen.
         CFBundleDevelopmentRegion: de
         CFBundleLocalizations: [de, en]
-        CFBundleShortVersionString: "1.1.1"
+        CFBundleShortVersionString: "1.1.2"
         # Platzhalter: Die echte Build-Nummer setzt Scripts/set-build-number.sh bei jedem Build (zählt um eins hoch).
         CFBundleVersion: "1"
         LSApplicationCategoryType: public.app-category.developer-tools

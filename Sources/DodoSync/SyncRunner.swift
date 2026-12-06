@@ -27,11 +27,26 @@ public enum SyncRunner {
 
     /// Vergleich beider Seiten als Vorschau. Verändert nichts.
     public static func preview(fs: RemoteFileSystem, localRoot: URL, remoteRoot: String, options: SyncOptions) async throws -> [SyncAction] {
+        try await previewDetailed(fs: fs, localRoot: localRoot, remoteRoot: remoteRoot, options: options).actions
+    }
+
+    /// Wie `preview`, dazu das Ziel (für den Löschanteil) und ob das Löschen wegen einer leeren Quelle entfällt.
+    public struct Preview: Sendable {
+        public var actions: [SyncAction]
+        /// Einträge der Zielseite (ohne ausgeschlossene), nur beim Spiegeln.
+        public var destination: [SyncEntry]
+        public var deletionBlockedByEmptySource: Bool
+    }
+
+    public static func previewDetailed(fs: RemoteFileSystem, localRoot: URL, remoteRoot: String, options: SyncOptions) async throws -> Preview {
         let remote = try await scanRemote(fs, root: remoteRoot)
         let local = scanLocal(localRoot)
         var options = options
         if !fs.preservesModificationDates { options.datesComparable = false }
-        return SyncPlanner.plan(local: local, remote: remote, options: options)
+        let blocked = SyncPlanner.deletionBlockedBecauseSourceIsEmpty(local: local, remote: remote, options: options)
+        let destination = (options.mode == .upload ? remote : local).filter { !options.excludes($0.relativePath) }
+        return Preview(actions: SyncPlanner.plan(local: local, remote: remote, options: options),
+                       destination: destination, deletionBlockedByEmptySource: blocked)
     }
 
     public struct Summary: Sendable, Equatable {

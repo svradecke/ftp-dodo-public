@@ -160,6 +160,9 @@ public enum SyncPlanner {
         let remoteMap = Dictionary(remote.filter { !options.excludes($0.relativePath) }.map { ($0.relativePath, $0) },
                                    uniquingKeysWith: { a, _ in a })
         var actions: [SyncAction] = []
+        // Ist die Quellseite leer (falscher Ordner, nicht verbundenes Laufwerk), wird das Löschen am Ziel gar nicht
+        // angeboten: Das Spiegeln würde sonst das ganze Ziel leeren.
+        let deleteOrphans = options.deleteOrphans && !sourceIsEmpty(localCount: localMap.count, remoteCount: remoteMap.count, mode: options.mode)
 
         for path in Set(localMap.keys).union(remoteMap.keys) {
             let l = localMap[path], r = remoteMap[path]
@@ -172,7 +175,7 @@ public enum SyncPlanner {
                         actions.append(SyncAction(relativePath: path, operation: .upload, reason: .onlyLocal, local: l))
                     }
                 case .download:
-                    if options.deleteOrphans {
+                    if deleteOrphans {
                         actions.append(SyncAction(relativePath: path, operation: .deleteLocal, reason: .onlyLocal, local: l))
                     }
                 }
@@ -183,7 +186,7 @@ public enum SyncPlanner {
                         actions.append(SyncAction(relativePath: path, operation: .download, reason: .onlyRemote, remote: r))
                     }
                 case .upload:
-                    if options.deleteOrphans {
+                    if deleteOrphans {
                         actions.append(SyncAction(relativePath: path, operation: .deleteRemote, reason: .onlyRemote, remote: r))
                     }
                 }
@@ -236,6 +239,49 @@ public enum SyncPlanner {
                 && deletedDirs.contains { action.relativePath.hasPrefix($0) }
         }
         return actions.sorted { $0.relativePath.localizedStandardCompare($1.relativePath) == .orderedAscending }
+    }
+
+    /// Beim Spiegeln ist die Quellseite leer, das Ziel aber nicht: Dann würde das Ziel ganz geleert.
+    static func sourceIsEmpty(localCount: Int, remoteCount: Int, mode: SyncMode) -> Bool {
+        switch mode {
+        case .upload: localCount == 0 && remoteCount > 0
+        case .download: remoteCount == 0 && localCount > 0
+        case .twoWay: false
+        }
+    }
+
+    /// `true`, wenn „Verwaiste löschen“ gewählt ist, die Quellseite aber leer ist und deshalb nichts gelöscht wird.
+    public static func deletionBlockedBecauseSourceIsEmpty(local: [SyncEntry], remote: [SyncEntry], options: SyncOptions) -> Bool {
+        guard options.deleteOrphans else { return false }
+        let l = local.filter { !options.excludes($0.relativePath) }.count
+        let r = remote.filter { !options.excludes($0.relativePath) }.count
+        return sourceIsEmpty(localCount: l, remoteCount: r, mode: options.mode)
+    }
+
+    /// Was beim Ausführen gelöscht würde: Anzahl der Einträge (Ordner samt Inhalt gezählt), die Namen der
+    /// ausdrücklich gewählten Löschungen und der Anteil am Ziel.
+    public struct DeletionSummary: Sendable, Equatable {
+        public var items: Int
+        public var destinationItems: Int
+        public var names: [String]
+        public var onServer: Bool
+        public var share: Double { destinationItems == 0 ? 0 : Double(items) / Double(destinationItems) }
+        /// Mehr als die Hälfte des Ziels.
+        public var isLarge: Bool { items > 0 && share > 0.5 }
+    }
+
+    /// Fasst die aktivierten Löschungen einer Vorschau zusammen. `destination` sind die (nicht ausgeschlossenen)
+    /// Einträge des Ziels vor dem Abgleich.
+    public static func deletionSummary(of actions: [SyncAction], destination: [SyncEntry]) -> DeletionSummary? {
+        let deletions = actions.filter { $0.isEnabled && ($0.operation == .deleteRemote || $0.operation == .deleteLocal) }
+        guard let first = deletions.first else { return nil }
+        let paths = Set(destination.map(\.relativePath))
+        let dirs = deletions.filter(\.isDirectory).map { $0.relativePath + "/" }
+        let names = Set(deletions.map(\.relativePath))
+        let affected = paths.filter { path in names.contains(path) || dirs.contains { prefix in path.hasPrefix(prefix) } }.count
+        return DeletionSummary(items: max(affected, deletions.count), destinationItems: max(paths.count, deletions.count),
+                               names: deletions.map { $0.relativePath + ($0.isDirectory ? "/" : "") },
+                               onServer: first.operation == .deleteRemote)
     }
 
     /// Übersetzt eine (ggf. vom Nutzer angepasste) Aktion in ausführbare Schritte.
