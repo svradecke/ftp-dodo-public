@@ -1,0 +1,34 @@
+# Build
+.build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcuserstate
+build/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+xcuserdata/
+.swiftpm/
+*.xcarchive
+*.dSYM
+*.app
+*.dmg
+
+# Zähler für die Build-Nummer (Scripts/set-build-number.sh)
+.build-number
+
+# macOS
+.DS_Store
+
+# Geheimnisse, lokale Daten, Exporte – gehören nie ins Repository
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.p12
+*.mobileprovision
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+ftp-dodo-protokoll*.txt
+*.dodopart

@@ -1,0 +1,10 @@
+# Lokaler SFTP-Server für die Integrationstests und zum Ausprobieren der App.
+#   docker compose up -d
+#   Host 127.0.0.1, Port 2222, Benutzer "dodo", Passwort "dodo-test", Ordner "upload"
+# Nur Testdaten – diese Zugangsdaten gelten ausschließlich für diesen Wegwerf-Container.
+services:
+  sftp:
+    image: atmoz/sftp:alpine
+    command: dodo:dodo-test:1001::upload
+    ports:
+      - "127.0.0.1:2222:22"

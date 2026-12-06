@@ -1,0 +1,126 @@
+# XcodeGen-Projektbeschreibung. Das Xcode-Projekt wird daraus erzeugt:  xcodegen generate
+name: ftp-dodo
+options:
+  bundleIdPrefix: de.vanradecke
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+packages:
+  DodoKit:
+    path: .
+  # Eingebauter Updater für den Direktvertrieb (Docs/ARCHITEKTUR.md, „Aktualisierung über Sparkle“)
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: "2.6.0"
+targets:
+  ftp-dodo:
+    type: application
+    platform: macOS
+    sources:
+      - App/Sources
+      - App/Resources
+    dependencies:
+      - package: DodoKit
+        product: DodoCore
+      - package: DodoKit
+        product: DodoConnect
+      - package: DodoKit
+        product: DodoTransfer
+      - package: DodoKit
+        product: DodoSync
+      - package: Sparkle
+      # Der Helfer `dodo` (Kommandozeile und MCP-Schnittstelle) liegt in der App unter Contents/Helpers.
+      - target: dodo-cli
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: ftp-dodo
+        # Deutsch und Englisch – damit auch die Systemmenüs (Ablage, Bearbeiten …) der Sprache des Nutzers folgen.
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de, en]
+        CFBundleShortVersionString: "1.1.1"
+        # Platzhalter: Die echte Build-Nummer setzt Scripts/set-build-number.sh bei jedem Build (zählt um eins hoch).
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.developer-tools
+        NSHumanReadableCopyright: "© 2026 Stephan van Radecke"
+        # ftp-dodo://connect?bookmark=<Name> – für Kurzbefehle und Skripte
+        CFBundleURLTypes:
+          - CFBundleURLName: de.vanradecke.ftp-dodo
+            CFBundleURLSchemes: [ftp-dodo]
+        # Unverschlüsseltes http nur zu Adressen im lokalen Netz (NAS, Testserver) – nie ins Internet.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        # Updater: Adresse der Versionsliste und öffentlicher Schlüssel, mit dem die App Updates prüft (unten gesetzt).
+        SUFeedURL: $(SPARKLE_FEED_URL)
+        SUPublicEDKey: $(SPARKLE_PUBLIC_KEY)
+    postBuildScripts:
+      - name: Build-Nummer setzen
+        script: '"${SRCROOT}/Scripts/set-build-number.sh"'
+        basedOnDependencyAnalysis: false
+        # Als Eingabe angegeben, damit das Skript sicher erst läuft, nachdem Xcode die Info.plist geschrieben hat.
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
+    settings:
+      base:
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        PRODUCT_BUNDLE_IDENTIFIER: de.vanradecke.ftp-dodo
+        PRODUCT_NAME: ftp-dodo
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        # Lokal signieren; ohne App-Sandbox, weil ein Dateimanager beliebige Ordner und ~/.ssh lesen muss.
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Nur Apple Silicon; Intel-Macs werden nicht unterstützt (Entscheidung vom 18.11.2026).
+        ARCHS: arm64
+        # Sparkle: Adresse der Versionsliste. Sie steckt fest in jeder ausgelieferten App – nicht mehr ändern.
+        # Ist sie leer, bleibt der Updater in der App ausgeschaltet (z. B. für eine App-Store-Fassung).
+        # Der öffentliche Schlüssel ist kein Geheimnis; der private liegt nur im Schlüsselbund.
+        SPARKLE_FEED_URL: "https://fu-sion.info/ftp-dodo/updates/appcast.xml"
+        SPARKLE_PUBLIC_KEY: "esjtkmxUZ3YnyRv6KWrda+icU9RIM2E7+U6ntaYRPXw="
+  dodo-cli:
+    type: tool
+    platform: macOS
+    sources:
+      - Sources/dodo
+    dependencies:
+      - package: DodoKit
+        product: DodoCore
+      - package: DodoKit
+        product: DodoConnect
+      - package: DodoKit
+        product: DodoTransfer
+      - package: DodoKit
+        product: DodoSync
+      - package: DodoKit
+        product: DodoMCP
+    settings:
+      base:
+        PRODUCT_NAME: dodo
+        PRODUCT_MODULE_NAME: dodo_cli
+        PRODUCT_BUNDLE_IDENTIFIER: de.vanradecke.ftp-dodo.cli
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        # Der Helfer wird nur als Teil der App ausgeliefert.
+        SKIP_INSTALL: YES
+        ARCHS: arm64
+schemes:
+  ftp-dodo:
+    build:
+      targets:
+        ftp-dodo: all
+    run:
+      config: Debug
+    archive:
+      config: Release

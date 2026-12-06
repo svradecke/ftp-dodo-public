@@ -1,0 +1,727 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04F7764E8DA8769908D6B014 /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23C4573EA497056003C34951 /* Helpers.swift */; };
+		086122C18B4A913DD34AA97D /* Lizenz-swift-atomics.txt in Resources */ = {isa = PBXBuildFile; fileRef = 80F04B3EBA837553F6FEC8CA /* Lizenz-swift-atomics.txt */; };
+		0A2F96C2C17BE7E4DFF2C627 /* DodoSync in Frameworks */ = {isa = PBXBuildFile; productRef = 1D0598EE27BD7EDFC7FD6B46 /* DodoSync */; };
+		12935AFF526ADCCCFB37AEA3 /* PaneViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF4C58B254A8C58790B41D6 /* PaneViews.swift */; };
+		1388C9C7FDCB612EB8213E4E /* DodoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 152F6DAA5E75C07931FD0113 /* DodoCore */; };
+		1C188AC1F3B527FF11693285 /* DodoSync in Frameworks */ = {isa = PBXBuildFile; productRef = F2230EB76F5B140148AF377D /* DodoSync */; };
+		1D0C1FB2E2FBD4B68ABF9F21 /* DodoTransfer in Frameworks */ = {isa = PBXBuildFile; productRef = 183FFDDBA9554F588FE64883 /* DodoTransfer */; };
+		1DB7C81C26D9CD98AFF9D49E /* SyncSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D07160449DCB25C17EA0C2A /* SyncSheet.swift */; };
+		2403273CFA852FFAEB9DE82E /* ConflictSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081D71A1E36512D1A266D4EA /* ConflictSheet.swift */; };
+		25D913E3B55F10689AB54AEF /* DodoCore in Frameworks */ = {isa = PBXBuildFile; productRef = FCC32EA45408443FEE856B15 /* DodoCore */; };
+		39AC7933F086CA4D5BD14117 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 09F8C96E450B9E07CCCDA67F /* Assets.xcassets */; };
+		3BC3ACE403D887B6705E0945 /* DodoConnect in Frameworks */ = {isa = PBXBuildFile; productRef = 43DACEBAB8989E310407C35C /* DodoConnect */; };
+		3C0DEFA989648A4DF4C5FD9F /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EBAAF2E2B377FF8692173E3 /* MainView.swift */; };
+		3F49C433A476063BE363BFD2 /* DodoTransfer in Frameworks */ = {isa = PBXBuildFile; productRef = 5CD6AF063D167AE9B465A7BD /* DodoTransfer */; };
+		4029CE0B95F0ACA837A283EE /* Lizenz-swift-crypto.txt in Resources */ = {isa = PBXBuildFile; fileRef = 7F71FA36B5CF18814A7074A9 /* Lizenz-swift-crypto.txt */; };
+		4EF0F7FBCD7318D7C81D0D38 /* Lizenz-swift-collections.txt in Resources */ = {isa = PBXBuildFile; fileRef = B233B28387CCAC53BE6A1D89 /* Lizenz-swift-collections.txt */; };
+		56F27A9755DB3641310E952D /* BookmarkViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B687CEFCB3AE925964F33B /* BookmarkViews.swift */; };
+		5B4F2D649A73763881202C52 /* DodoConnect in Frameworks */ = {isa = PBXBuildFile; productRef = 7E3C2DF0E6179E0C137534ED /* DodoConnect */; };
+		5DE2FA134C59B5A2B515D6C3 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4787416DEB08FAA37178F88 /* Updater.swift */; };
+		7DEFE97B0D1ED13554950258 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = F57938E2309ABE87428D01FB /* Sparkle */; };
+		82A9F0222523351F6334D038 /* FileTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3468A72D5E41C534FE936278 /* FileTable.swift */; };
+		8BA556D031AAEA26AE414F12 /* Lizenz-GRDB.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0BB3018BC01C3AD170E5283 /* Lizenz-GRDB.txt */; };
+		9A97A62AFB45E68EBE3CDC79 /* Lizenz-swift-log.txt in Resources */ = {isa = PBXBuildFile; fileRef = D0B2BAA5897552F151C811BE /* Lizenz-swift-log.txt */; };
+		9E5E9641A6BA66D85CED9BAD /* Lizenz-swift-nio-ssh.txt in Resources */ = {isa = PBXBuildFile; fileRef = E23FF91D30ED83D0736490BF /* Lizenz-swift-nio-ssh.txt */; };
+		A40E4165E2881425E269FB16 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F4825079FE6180D81683C2C /* AppState.swift */; };
+		A5A768C7A4B3A66FA490439E /* FtpDodoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2E63AEA15DB37F60E9C48C /* FtpDodoApp.swift */; };
+		AFA7657DD51113EE3060BEFD /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A5452E132C9A85BBB4A274 /* HelpView.swift */; };
+		AFD821026EF0F8CA0B5D3895 /* DodoMCP in Frameworks */ = {isa = PBXBuildFile; productRef = 902D6F7FCC0C1D618C4B6091 /* DodoMCP */; };
+		B57D3D73ACE1A8EF97E0D971 /* McpSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD6CC83F89767BD981A0F5CA /* McpSettingsView.swift */; };
+		C224D2CBBAC7C69DA10888BD /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90FDB83BB96E422EE7EFE51 /* main.swift */; };
+		C250023B9543DCA1470118C9 /* Lizenz-swift-nio.txt in Resources */ = {isa = PBXBuildFile; fileRef = ADFEE786002F6BFCED2E08BE /* Lizenz-swift-nio.txt */; };
+		C3451DADCD2A6A8366FECAD9 /* Lizenz-swift-asn1.txt in Resources */ = {isa = PBXBuildFile; fileRef = DA5392B5968D563F9B7F5D1D /* Lizenz-swift-asn1.txt */; };
+		D1EC4166FF390B64967500A9 /* TransferViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D98A1B5ACFC13675D318C520 /* TransferViews.swift */; };
+		D43D1CA30A4C4D1B7229C236 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AB578B8C5A83798AE1F9F2 /* SettingsView.swift */; };
+		E6102F0C27F1D0B7AB82D527 /* Lizenz-Citadel.txt in Resources */ = {isa = PBXBuildFile; fileRef = 982FD7EC85DCD92586B078CB /* Lizenz-Citadel.txt */; };
+		EF7F844F38E4646A26017FCF /* SessionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD61E74A7D35058A00AF5BA1 /* SessionModel.swift */; };
+		F4F877D5A4ED8B56B9A0BC81 /* Lizenz-BigInt.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9F99772E04CEE01D2D65B5B5 /* Lizenz-BigInt.txt */; };
+		F6222F74D9028089ED127F8C /* ExtraViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33646E57CDBDB5170CE3412F /* ExtraViews.swift */; };
+		FB4083256CB17F3AEE868733 /* dodo-cli in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 9B83EEED21F39E824924CDBF /* dodo-cli */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		FFFB737E21239C177167BC98 /* Lizenz-Sparkle.txt in Resources */ = {isa = PBXBuildFile; fileRef = 64F830E072AD69DA600B5744 /* Lizenz-Sparkle.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		81F65B9B94B7C2C45E823429 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6056A9D74A504A3EE38B18A8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB7EF9325F4AEEC95D5DA708;
+			remoteInfo = "dodo-cli";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		ED5ED96BDDF1F2CBFDFA666E /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				FB4083256CB17F3AEE868733 /* dodo-cli in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		081D71A1E36512D1A266D4EA /* ConflictSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConflictSheet.swift; sourceTree = "<group>"; };
+		09F8C96E450B9E07CCCDA67F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0AF4C58B254A8C58790B41D6 /* PaneViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaneViews.swift; sourceTree = "<group>"; };
+		10AB578B8C5A83798AE1F9F2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		20FDC010070182E3AB9C349D /* ftp-dodo */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ftp-dodo"; path = .; sourceTree = SOURCE_ROOT; };
+		23C4573EA497056003C34951 /* Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Helpers.swift; sourceTree = "<group>"; };
+		33646E57CDBDB5170CE3412F /* ExtraViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtraViews.swift; sourceTree = "<group>"; };
+		3468A72D5E41C534FE936278 /* FileTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTable.swift; sourceTree = "<group>"; };
+		4F93A72355960BF2430A4EC4 /* ftp-dodo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ftp-dodo.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		64F830E072AD69DA600B5744 /* Lizenz-Sparkle.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-Sparkle.txt"; sourceTree = "<group>"; };
+		6EBAAF2E2B377FF8692173E3 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		7F71FA36B5CF18814A7074A9 /* Lizenz-swift-crypto.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-swift-crypto.txt"; sourceTree = "<group>"; };
+		80F04B3EBA837553F6FEC8CA /* Lizenz-swift-atomics.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-swift-atomics.txt"; sourceTree = "<group>"; };
+		8D07160449DCB25C17EA0C2A /* SyncSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncSheet.swift; sourceTree = "<group>"; };
+		982FD7EC85DCD92586B078CB /* Lizenz-Citadel.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-Citadel.txt"; sourceTree = "<group>"; };
+		9B83EEED21F39E824924CDBF /* dodo-cli */ = {isa = PBXFileReference; includeInIndex = 0; path = "dodo-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9F4825079FE6180D81683C2C /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		9F99772E04CEE01D2D65B5B5 /* Lizenz-BigInt.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-BigInt.txt"; sourceTree = "<group>"; };
+		ADFEE786002F6BFCED2E08BE /* Lizenz-swift-nio.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-swift-nio.txt"; sourceTree = "<group>"; };
+		B233B28387CCAC53BE6A1D89 /* Lizenz-swift-collections.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-swift-collections.txt"; sourceTree = "<group>"; };
+		C0A5452E132C9A85BBB4A274 /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
+		C0BB3018BC01C3AD170E5283 /* Lizenz-GRDB.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-GRDB.txt"; sourceTree = "<group>"; };
+		C5B687CEFCB3AE925964F33B /* BookmarkViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarkViews.swift; sourceTree = "<group>"; };
+		CA2E63AEA15DB37F60E9C48C /* FtpDodoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FtpDodoApp.swift; sourceTree = "<group>"; };
+		D0B2BAA5897552F151C811BE /* Lizenz-swift-log.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-swift-log.txt"; sourceTree = "<group>"; };
+		D98A1B5ACFC13675D318C520 /* TransferViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferViews.swift; sourceTree = "<group>"; };
+		DA5392B5968D563F9B7F5D1D /* Lizenz-swift-asn1.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-swift-asn1.txt"; sourceTree = "<group>"; };
+		DD61E74A7D35058A00AF5BA1 /* SessionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionModel.swift; sourceTree = "<group>"; };
+		E23FF91D30ED83D0736490BF /* Lizenz-swift-nio-ssh.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Lizenz-swift-nio-ssh.txt"; sourceTree = "<group>"; };
+		F4787416DEB08FAA37178F88 /* Updater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updater.swift; sourceTree = "<group>"; };
+		F90FDB83BB96E422EE7EFE51 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		FD6CC83F89767BD981A0F5CA /* McpSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = McpSettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		95D841D4CD52CF9537EAEFDA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1388C9C7FDCB612EB8213E4E /* DodoCore in Frameworks */,
+				3BC3ACE403D887B6705E0945 /* DodoConnect in Frameworks */,
+				3F49C433A476063BE363BFD2 /* DodoTransfer in Frameworks */,
+				0A2F96C2C17BE7E4DFF2C627 /* DodoSync in Frameworks */,
+				AFD821026EF0F8CA0B5D3895 /* DodoMCP in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E581D88AB42984AA6F6B958D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25D913E3B55F10689AB54AEF /* DodoCore in Frameworks */,
+				5B4F2D649A73763881202C52 /* DodoConnect in Frameworks */,
+				1D0C1FB2E2FBD4B68ABF9F21 /* DodoTransfer in Frameworks */,
+				1C188AC1F3B527FF11693285 /* DodoSync in Frameworks */,
+				7DEFE97B0D1ED13554950258 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A508B28785BCF1522C8C0F6 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				68C704C77F8E6C04424B177C /* dodo */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		446F454E65132AC1355F6B37 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8CA65EBE456707DE279B27E2 /* Resources */,
+				56ECBA1390DF72AB3EF5C861 /* Sources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		56ECBA1390DF72AB3EF5C861 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				9F4825079FE6180D81683C2C /* AppState.swift */,
+				C5B687CEFCB3AE925964F33B /* BookmarkViews.swift */,
+				081D71A1E36512D1A266D4EA /* ConflictSheet.swift */,
+				33646E57CDBDB5170CE3412F /* ExtraViews.swift */,
+				3468A72D5E41C534FE936278 /* FileTable.swift */,
+				CA2E63AEA15DB37F60E9C48C /* FtpDodoApp.swift */,
+				23C4573EA497056003C34951 /* Helpers.swift */,
+				C0A5452E132C9A85BBB4A274 /* HelpView.swift */,
+				6EBAAF2E2B377FF8692173E3 /* MainView.swift */,
+				FD6CC83F89767BD981A0F5CA /* McpSettingsView.swift */,
+				0AF4C58B254A8C58790B41D6 /* PaneViews.swift */,
+				DD61E74A7D35058A00AF5BA1 /* SessionModel.swift */,
+				10AB578B8C5A83798AE1F9F2 /* SettingsView.swift */,
+				8D07160449DCB25C17EA0C2A /* SyncSheet.swift */,
+				D98A1B5ACFC13675D318C520 /* TransferViews.swift */,
+				F4787416DEB08FAA37178F88 /* Updater.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		5B4BF8DA386D4B555A23ABC8 = {
+			isa = PBXGroup;
+			children = (
+				446F454E65132AC1355F6B37 /* App */,
+				C8C0FF50C067617FB20B5931 /* Packages */,
+				0A508B28785BCF1522C8C0F6 /* Sources */,
+				F82636797CCB441B077CD3E1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		68C704C77F8E6C04424B177C /* dodo */ = {
+			isa = PBXGroup;
+			children = (
+				F90FDB83BB96E422EE7EFE51 /* main.swift */,
+			);
+			path = dodo;
+			sourceTree = "<group>";
+		};
+		8CA65EBE456707DE279B27E2 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				09F8C96E450B9E07CCCDA67F /* Assets.xcassets */,
+				9F99772E04CEE01D2D65B5B5 /* Lizenz-BigInt.txt */,
+				982FD7EC85DCD92586B078CB /* Lizenz-Citadel.txt */,
+				C0BB3018BC01C3AD170E5283 /* Lizenz-GRDB.txt */,
+				64F830E072AD69DA600B5744 /* Lizenz-Sparkle.txt */,
+				DA5392B5968D563F9B7F5D1D /* Lizenz-swift-asn1.txt */,
+				80F04B3EBA837553F6FEC8CA /* Lizenz-swift-atomics.txt */,
+				B233B28387CCAC53BE6A1D89 /* Lizenz-swift-collections.txt */,
+				7F71FA36B5CF18814A7074A9 /* Lizenz-swift-crypto.txt */,
+				D0B2BAA5897552F151C811BE /* Lizenz-swift-log.txt */,
+				E23FF91D30ED83D0736490BF /* Lizenz-swift-nio-ssh.txt */,
+				ADFEE786002F6BFCED2E08BE /* Lizenz-swift-nio.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C8C0FF50C067617FB20B5931 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				20FDC010070182E3AB9C349D /* ftp-dodo */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		F82636797CCB441B077CD3E1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9B83EEED21F39E824924CDBF /* dodo-cli */,
+				4F93A72355960BF2430A4EC4 /* ftp-dodo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C7FB3C1468A196EE3E31183E /* ftp-dodo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B15DE4950C30CF335696CB7E /* Build configuration list for PBXNativeTarget "ftp-dodo" */;
+			buildPhases = (
+				5C9031398B5B0B53C5F594B1 /* Sources */,
+				5A087F4829019117FC42956C /* Resources */,
+				E581D88AB42984AA6F6B958D /* Frameworks */,
+				ED5ED96BDDF1F2CBFDFA666E /* Embed Dependencies */,
+				DC1FF8EFDA984BD811152E35 /* Build-Nummer setzen */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C387ACD5134757570735DEFB /* PBXTargetDependency */,
+			);
+			name = "ftp-dodo";
+			packageProductDependencies = (
+				FCC32EA45408443FEE856B15 /* DodoCore */,
+				7E3C2DF0E6179E0C137534ED /* DodoConnect */,
+				183FFDDBA9554F588FE64883 /* DodoTransfer */,
+				F2230EB76F5B140148AF377D /* DodoSync */,
+				F57938E2309ABE87428D01FB /* Sparkle */,
+			);
+			productName = "ftp-dodo";
+			productReference = 4F93A72355960BF2430A4EC4 /* ftp-dodo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CB7EF9325F4AEEC95D5DA708 /* dodo-cli */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5497B6C6931E93D9C71A312D /* Build configuration list for PBXNativeTarget "dodo-cli" */;
+			buildPhases = (
+				4762818ED7408A0AA155C216 /* Sources */,
+				95D841D4CD52CF9537EAEFDA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "dodo-cli";
+			packageProductDependencies = (
+				152F6DAA5E75C07931FD0113 /* DodoCore */,
+				43DACEBAB8989E310407C35C /* DodoConnect */,
+				5CD6AF063D167AE9B465A7BD /* DodoTransfer */,
+				1D0598EE27BD7EDFC7FD6B46 /* DodoSync */,
+				902D6F7FCC0C1D618C4B6091 /* DodoMCP */,
+			);
+			productName = "dodo-cli";
+			productReference = 9B83EEED21F39E824924CDBF /* dodo-cli */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6056A9D74A504A3EE38B18A8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					C7FB3C1468A196EE3E31183E = {
+						ProvisioningStyle = Automatic;
+					};
+					CB7EF9325F4AEEC95D5DA708 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0A09211FAA538AAF18D99025 /* Build configuration list for PBXProject "ftp-dodo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5B4BF8DA386D4B555A23ABC8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2810ADFF7286A20BCEDB00D3 /* XCRemoteSwiftPackageReference "Sparkle" */,
+				38D76164630CAC65F87EC2FA /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F82636797CCB441B077CD3E1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C7FB3C1468A196EE3E31183E /* ftp-dodo */,
+				CB7EF9325F4AEEC95D5DA708 /* dodo-cli */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5A087F4829019117FC42956C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39AC7933F086CA4D5BD14117 /* Assets.xcassets in Resources */,
+				F4F877D5A4ED8B56B9A0BC81 /* Lizenz-BigInt.txt in Resources */,
+				E6102F0C27F1D0B7AB82D527 /* Lizenz-Citadel.txt in Resources */,
+				8BA556D031AAEA26AE414F12 /* Lizenz-GRDB.txt in Resources */,
+				FFFB737E21239C177167BC98 /* Lizenz-Sparkle.txt in Resources */,
+				C3451DADCD2A6A8366FECAD9 /* Lizenz-swift-asn1.txt in Resources */,
+				086122C18B4A913DD34AA97D /* Lizenz-swift-atomics.txt in Resources */,
+				4EF0F7FBCD7318D7C81D0D38 /* Lizenz-swift-collections.txt in Resources */,
+				4029CE0B95F0ACA837A283EE /* Lizenz-swift-crypto.txt in Resources */,
+				9A97A62AFB45E68EBE3CDC79 /* Lizenz-swift-log.txt in Resources */,
+				9E5E9641A6BA66D85CED9BAD /* Lizenz-swift-nio-ssh.txt in Resources */,
+				C250023B9543DCA1470118C9 /* Lizenz-swift-nio.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		DC1FF8EFDA984BD811152E35 /* Build-Nummer setzen */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Build-Nummer setzen";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Scripts/set-build-number.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4762818ED7408A0AA155C216 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C224D2CBBAC7C69DA10888BD /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C9031398B5B0B53C5F594B1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A40E4165E2881425E269FB16 /* AppState.swift in Sources */,
+				56F27A9755DB3641310E952D /* BookmarkViews.swift in Sources */,
+				2403273CFA852FFAEB9DE82E /* ConflictSheet.swift in Sources */,
+				F6222F74D9028089ED127F8C /* ExtraViews.swift in Sources */,
+				82A9F0222523351F6334D038 /* FileTable.swift in Sources */,
+				A5A768C7A4B3A66FA490439E /* FtpDodoApp.swift in Sources */,
+				AFA7657DD51113EE3060BEFD /* HelpView.swift in Sources */,
+				04F7764E8DA8769908D6B014 /* Helpers.swift in Sources */,
+				3C0DEFA989648A4DF4C5FD9F /* MainView.swift in Sources */,
+				B57D3D73ACE1A8EF97E0D971 /* McpSettingsView.swift in Sources */,
+				12935AFF526ADCCCFB37AEA3 /* PaneViews.swift in Sources */,
+				EF7F844F38E4646A26017FCF /* SessionModel.swift in Sources */,
+				D43D1CA30A4C4D1B7229C236 /* SettingsView.swift in Sources */,
+				1DB7C81C26D9CD98AFF9D49E /* SyncSheet.swift in Sources */,
+				D1EC4166FF390B64967500A9 /* TransferViews.swift in Sources */,
+				5DE2FA134C59B5A2B515D6C3 /* Updater.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C387ACD5134757570735DEFB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CB7EF9325F4AEEC95D5DA708 /* dodo-cli */;
+			targetProxy = 81F65B9B94B7C2C45E823429 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		61D8342D42D0EDF36A7ACFE3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.vanradecke.ftp-dodo";
+				PRODUCT_NAME = "ftp-dodo";
+				SDKROOT = macosx;
+				SPARKLE_FEED_URL = "https://fu-sion.info/ftp-dodo/updates/appcast.xml";
+				SPARKLE_PUBLIC_KEY = "esjtkmxUZ3YnyRv6KWrda+icU9RIM2E7+U6ntaYRPXw=";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		632424648845C5947359EDBE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.vanradecke.ftp-dodo.cli";
+				PRODUCT_MODULE_NAME = dodo_cli;
+				PRODUCT_NAME = dodo;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A67AACE4484A2E883557DDC9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.vanradecke.ftp-dodo";
+				PRODUCT_NAME = "ftp-dodo";
+				SDKROOT = macosx;
+				SPARKLE_FEED_URL = "https://fu-sion.info/ftp-dodo/updates/appcast.xml";
+				SPARKLE_PUBLIC_KEY = "esjtkmxUZ3YnyRv6KWrda+icU9RIM2E7+U6ntaYRPXw=";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AEF9C5A9F1BA640B92C56D7A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BCB25D3342CA1F30767DDBD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		FA7DD175D58C2758B3244952 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "de.vanradecke.ftp-dodo.cli";
+				PRODUCT_MODULE_NAME = dodo_cli;
+				PRODUCT_NAME = dodo;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A09211FAA538AAF18D99025 /* Build configuration list for PBXProject "ftp-dodo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AEF9C5A9F1BA640B92C56D7A /* Debug */,
+				BCB25D3342CA1F30767DDBD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5497B6C6931E93D9C71A312D /* Build configuration list for PBXNativeTarget "dodo-cli" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				632424648845C5947359EDBE /* Debug */,
+				FA7DD175D58C2758B3244952 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B15DE4950C30CF335696CB7E /* Build configuration list for PBXNativeTarget "ftp-dodo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A67AACE4484A2E883557DDC9 /* Debug */,
+				61D8342D42D0EDF36A7ACFE3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		38D76164630CAC65F87EC2FA /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2810ADFF7286A20BCEDB00D3 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		152F6DAA5E75C07931FD0113 /* DodoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DodoCore;
+		};
+		183FFDDBA9554F588FE64883 /* DodoTransfer */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DodoTransfer;
+		};
+		1D0598EE27BD7EDFC7FD6B46 /* DodoSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DodoSync;
+		};
+		43DACEBAB8989E310407C35C /* DodoConnect */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DodoConnect;
+		};
+		5CD6AF063D167AE9B465A7BD /* DodoTransfer */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DodoTransfer;
+		};
+		7E3C2DF0E6179E0C137534ED /* DodoConnect */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DodoConnect;
+		};
+		902D6F7FCC0C1D618C4B6091 /* DodoMCP */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DodoMCP;
+		};
+		F2230EB76F5B140148AF377D /* DodoSync */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DodoSync;
+		};
+		F57938E2309ABE87428D01FB /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2810ADFF7286A20BCEDB00D3 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		FCC32EA45408443FEE856B15 /* DodoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DodoCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 6056A9D74A504A3EE38B18A8 /* Project object */;
+}
