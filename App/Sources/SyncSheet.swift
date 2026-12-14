@@ -50,7 +50,9 @@ struct SyncSheet: View {
                 .frame(maxWidth: 330)
                 Toggle(L("Verwaiste Dateien am Ziel löschen", "Delete orphaned files at destination"), isOn: $deleteOrphans)
                     .disabled(mode == .twoWay)
-                Toggle(L("Versteckte Dateien", "Hidden files"), isOn: $includeHidden)
+                Toggle(L("Versteckte Dateien mit abgleichen", "Sync hidden files too"), isOn: $includeHidden)
+                    .help(L("Aus: Versteckte Dateien werden weder verglichen noch übertragen.",
+                            "Off: hidden files are neither compared nor transferred."))
             }
             HStack {
                 Text(L("Ignorieren:", "Ignore:"))

@@ -23,7 +23,7 @@ dodo – Kommandozeile zu ftp-dodo
 
   dodo mcp                                         MCP-Schnittstelle für KI-Programme (Freigabe in der App)
 
-           Versteckte Dateien in Ordnern kommen mit, außer das Bookmark sagt „Auslassen“; --skip-hidden bzw.
+           Versteckte Dateien in Ordnern kommen mit, außer das Bookmark sagt „Nie“; --skip-hidden bzw.
            --include-hidden geht vor. .DS_Store aus Ordnern wird nie übertragen.
 
            get und put ersetzen vorhandene Dateien; mit --skip-existing bleiben sie unberührt,
@@ -180,7 +180,7 @@ func run(_ arguments: [String]) async throws {
     if skipExisting && newerOnly { throw CLIError(message: "--skip-existing und --newer-only schließen sich aus") }
     let skipHidden = flag("--skip-hidden"), includeHidden = flag("--include-hidden")
     if skipHidden && includeHidden { throw CLIError(message: "--skip-hidden und --include-hidden schließen sich aus") }
-    /// Die Kommandozeile fragt nie nach: ohne „Auslassen“ im Bookmark kommt Verstecktes mit.
+    /// Die Kommandozeile fragt nie nach: ohne „Nie“ im Bookmark kommt Verstecktes mit.
     func chosen(_ selection: HiddenSelection, _ bookmark: Bookmark) -> (records: [TransferRecord], directories: [String]) {
         let include = includeHidden || (!skipHidden && bookmark.hiddenFilePolicy != .skip)
         if !include, let finding = selection.finding {

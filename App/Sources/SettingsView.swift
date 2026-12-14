@@ -20,7 +20,10 @@ struct SettingsView: View {
         Form {
             Section(L("Darstellung", "Appearance")) {
                 Toggle(L("Nur Server-Seite zeigen (Einzel-Fenster-Modus)", "Show server side only (single-pane mode)"), isOn: $app.settings.singlePaneMode)
-                Toggle(L("Versteckte Dateien anzeigen", "Show hidden files"), isOn: $app.settings.showHiddenFiles)
+                Toggle(L("Versteckte Dateien in den Listen anzeigen", "Show hidden files in the lists"), isOn: $app.settings.showHiddenFiles)
+                Text(L("Betrifft nur die Anzeige. Ob versteckte Dateien übertragen werden, legst du im Bookmark fest.",
+                       "Only affects what you see. Whether hidden files are transferred is set in the bookmark."))
+                    .font(.callout).foregroundStyle(.secondary)
                 Text(L("Hell und Dunkel folgen automatisch der Systemeinstellung.", "Light and dark follow the system setting automatically."))
                     .font(.callout).foregroundStyle(.secondary)
             }

@@ -119,9 +119,11 @@ struct McpSettingsView: View {
                         Button(L("Ordner hinzufügen …", "Add folder…")) { addFolder(grant) }
                     }
                 }
-                Toggle(L("Versteckte Dateien freigeben (Name beginnt mit Punkt, z. B. .env)",
-                         "Share hidden files (name starts with a dot, e.g. .env)"),
-                       isOn: Binding(get: { grant.allowHidden }, set: { value in change(grant) { $0.allowHidden = value } }))
+                Toggle(isOn: Binding(get: { grant.allowHidden }, set: { value in change(grant) { $0.allowHidden = value } })) {
+                    Text(L("KI darf auf versteckte Dateien zugreifen", "AI may access hidden files"))
+                    Text(L("Namen mit Punkt am Anfang, z. B. .env mit Passwörtern. Die KI kann sie dann lesen und bei „Lesen und schreiben“ auch ändern. Unabhängig von Anzeige und Übertragung.",
+                           "Names starting with a dot, e.g. .env with passwords. The AI can then read them and, with “Read and write”, also change them. Independent of display and transfer."))
+                }
             }
             .padding(.leading, 16)
         }

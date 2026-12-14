@@ -91,8 +91,8 @@ public enum HiddenFilePolicy: String, Codable, CaseIterable, Sendable, Identifia
     public var displayName: String {
         switch self {
         case .ask: L("Nachfragen", "Ask")
-        case .include: L("Mitkopieren", "Copy them")
-        case .skip: L("Auslassen", "Leave them out")
+        case .include: L("Immer", "Always")
+        case .skip: L("Nie", "Never")
         }
     }
 }

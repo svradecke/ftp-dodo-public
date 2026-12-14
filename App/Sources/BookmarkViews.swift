@@ -131,11 +131,11 @@ struct BookmarkEditor: View {
                     }
                     Text(verificationHint)
                         .font(.caption).foregroundStyle(.secondary)
-                    Picker(L("Versteckte Dateien in Ordnern", "Hidden files in folders"), selection: $bookmark.hiddenFilePolicy) {
+                    Picker(L("Versteckte Dateien mit übertragen", "Transfer hidden files too"), selection: $bookmark.hiddenFilePolicy) {
                         ForEach(HiddenFilePolicy.allCases) { Text($0.displayName).tag($0) }
                     }
-                    Text(L("Gilt beim Hoch- und Herunterladen von Ordnern. Gefragt wird nur, wenn versteckte Dateien gerade nicht angezeigt werden. Einzeln ausgewählte Dateien werden immer übertragen, .DS_Store aus Ordnern nie.",
-                           "Applies when uploading and downloading folders. You are only asked while hidden files are not shown. Files you select yourself are always transferred, .DS_Store inside folders never."))
+                    Text(L("Gilt, wenn du ganze Ordner hoch- oder herunterlädst. „Nachfragen“ fragt nur, wenn versteckte Dateien gerade ausgeblendet sind; sonst kommen sie mit. Einzeln ausgewählte Dateien werden immer übertragen, .DS_Store aus Ordnern nie.",
+                           "Applies when you upload or download whole folders. “Ask” only asks while hidden files are not shown; otherwise they are included. Files you select yourself are always transferred, .DS_Store inside folders never."))
                         .font(.caption).foregroundStyle(.secondary)
                     Picker(L("Datei am Ziel schon vorhanden", "File already exists at destination"), selection: $bookmark.existingFilePolicy) {
                         ForEach(ExistingFilePolicy.allCases) { Text($0.displayName).tag($0) }
